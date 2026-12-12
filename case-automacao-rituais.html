@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automação de Rituais com IA | Silvia Walz</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fcfcfc;
+            --surface: #ffffff;
+            --text-primary: #0f0f11;
+            --text-secondary: #52525b;
+            --text-muted: #80808a;
+            --border: #e4e4e7;
+            --border-dark: #0f0f11;
+            --pill-bg: #f4f4f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.75; padding: 3rem 1.5rem; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 820px; margin: 0 auto; }
+        
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 2.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); transition: all 0.2s ease; }
+        .back-link:hover { border-color: var(--border-dark); }
+        
+        .case-category { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 3rem; font-size: 0.85rem; }
+        .meta-item strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.2rem; }
+        .meta-item span { color: var(--text-primary); font-weight: 500; }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; margin: 2.75rem 0 1rem 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-dark); }
+        p, li { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.1rem; }
+        ul, ol { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+
+        .image-container { margin: 2rem 0; text-align: center; }
+        .image-container img { width: 100%; max-width: 800px; border-radius: 6px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .image-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; font-style: italic; }
+
+        table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.875rem; }
+        th, td { border: 1px solid var(--border); padding: 0.75rem 1rem; text-align: left; }
+        th { background: var(--pill-bg); font-weight: 600; color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="./" class="back-link">← Voltar para o Portfólio</a>
+        
+        <div class="case-category">03 / Automação & IA Generativa</div>
+        <h1>Economizando 100+ horas por ano: automação de rituais diários com IA e n8n</h1>
+        
+        <div class="meta-grid">
+            <div class="meta-item"><strong>Papel</strong><span>Product Owner</span></div>
+            <div class="meta-item"><strong>Foco</strong><span>Automação de Ritos & IA Generativa</span></div>
+            <div class="meta-item"><strong>Ferramentas</strong><span>n8n, Fireflies.ai, ClickUp, APIs</span></div>
+        </div>
+
+        <h2>1. Situação & O Desafio</h2>
+        <p>A operação de performance e canais digitais girava em torno de reuniões diárias com clientes. Cada analista gastava cerca de 30 minutos por dia transcrevendo notas, registrando action items e apontando horas manualmente no ClickUp. Esse processo descentralizado gerava perda de histórico e gastava ~2,5 horas semanais por pessoa.</p>
+
+        <h2>2. Discovery do Processo (AS-IS)</h2>
+        <p>Mapeei o fluxo real pós-reunião observando o trabalho dos analistas. Em vez de automatizar tudo sem critério, separei as etapas repetitivas e baseadas em regras (extrair, formatar e registrar) das etapas que exigiam julgamento humano (decisões estratégicas com o cliente).</p>
+
+        <h2>3. Arquitetura da Solução & Regras de Negócio</h2>
+        <ul>
+            <li><strong>Camada de IA (Fireflies.ai):</strong> Gravador automático, transcrição e sumarização inteligente com extração de tópicos e action items.</li>
+            <li><strong>Orquestração (n8n):</strong> Recebe webhooks do Fireflies, aplica regras de validação, formata a estrutura do comentário em JSON e faz chamadas de API para a tarefa correspondente.</li>
+            <li><strong>Gestão (ClickUp):</strong> Recebe o resumo padronizado no card do cliente e faz o lançamento automático do tempo gasto no ritual (time tracking).</li>
+        </ul>
+
+        <!-- Imagem do Fluxo n8n -->
+        <div class="image-container">
+            <img src="fluxo-n8n.png" alt="Fluxo de automação construído no n8n">
+            <div class="image-caption">Figura 1: Orquestração do fluxo de automação no n8n integrando Fireflies.ai e ClickUp via Webhooks e APIs.</div>
+        </div>
+
+        <h2>4. Resultados & Impacto Operacional</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Métrica</th>
+                    <th>Antes</th>
+                    <th>Depois</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tempo Manual pós-reunião</strong></td>
+                    <td>~30 min/dia por analista</td>
+                    <td><strong>0 min</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Horas Devolvidas</strong></td>
+                    <td>0h</td>
+                    <td><strong>~10h/mês por analista (+100h/ano no time)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Action Items Esquecidos</strong></td>
+                    <td>Frequentes</td>
+                    <td><strong>Zero</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <a href="./" class="back-link">← Voltar para o Portfólio</a>
+        </div>
+    </div>
+</body>
+</html>

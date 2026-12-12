@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acelerando Entrega de Dados em 64% | Silvia Walz</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fcfcfc;
+            --surface: #ffffff;
+            --text-primary: #0f0f11;
+            --text-secondary: #52525b;
+            --text-muted: #80808a;
+            --border: #e4e4e7;
+            --border-dark: #0f0f11;
+            --pill-bg: #f4f4f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.75; padding: 3rem 1.5rem; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 820px; margin: 0 auto; }
+        
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 2.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); transition: all 0.2s ease; }
+        .back-link:hover { border-color: var(--border-dark); }
+        
+        .case-category { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 3rem; font-size: 0.85rem; }
+        .meta-item strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.2rem; }
+        .meta-item span { color: var(--text-primary); font-weight: 500; }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; margin: 2.75rem 0 1rem 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-dark); }
+        h3 { font-size: 1.05rem; font-weight: 600; margin: 1.75rem 0 0.5rem 0; color: var(--text-primary); }
+        p, li { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.1rem; }
+        ul, ol { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+
+        .highlight-box { background: var(--surface); border-left: 3px solid var(--border-dark); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.35rem; border-radius: 4px; margin: 1.75rem 0; }
+        .checklist-box { background: var(--pill-bg); padding: 1.25rem; border-radius: 6px; margin: 1.5rem 0; border: 1px solid var(--border); }
+        
+        .image-container { margin: 2rem 0; text-align: center; }
+        .image-container img { width: 100%; max-width: 800px; border-radius: 6px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .image-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="./" class="back-link">← Voltar para o Portfólio</a>
+        
+        <div class="case-category">02 / Product Ownership & Processos</div>
+        <h1>Acelerando a entrega de dados em 64% através do mapeamento de processos AS-IS e TO-BE</h1>
+        
+        <div class="meta-grid">
+            <div class="meta-item"><strong>Papel</strong><span>Product Owner</span></div>
+            <div class="meta-item"><strong>Foco</strong><span>Process Discovery & Engenharia de Requisitos</span></div>
+            <div class="meta-item"><strong>Ferramentas</strong><span>Bizagi (BPMN 2.0), Jira, DoR & DoD</span></div>
+        </div>
+
+        <h2>1. Contexto & O Problema de Negócio</h2>
+        <p>Demandas de análises e estudos de dados chegavam com requisitos vagos e sem direcionamento claro de negócio. Isso gerava um ciclo recorrente de retrabalho, alto lead time e desalinhamento entre as expectativas dos clientes/stakeholders e as entregas da equipe técnica.</p>
+        
+        <div class="highlight-box">
+            <strong>Gargalos Identificados:</strong>
+            <ul>
+                <li><strong>Falta de Alinhamento Inicial:</strong> Solicitações abertas sem definição clara de qual decisão o estudo guiaria.</li>
+                <li><strong>Escopo Volátil (Scope Creep):</strong> Mudanças constantes de escopo durante a fase de desenvolvimento.</li>
+                <li><strong>Desperdício de Capacidade:</strong> Consultas SQL complexas executadas para responder a perguntas não priorizadas.</li>
+                <li><strong>Refação Elevada:</strong> Constante necessidade de ajustes pós-entrega por falta de critérios de aceite claros.</li>
+            </ul>
+        </div>
+
+        <h2>2. Mapeamento de Processos: AS-IS vs. TO-BE</h2>
+        <p>Desenhei o fluxo de trabalho em notação BPMN 2.0 no Bizagi para mapear o processo e reorganizar as responsabilidades em raias (Stakeholders/Clientes, PO e Squad de Dados):</p>
+        
+        <h3>Cenário AS-IS (Atual)</h3>
+        <p>Identifiquei um hand-off direto entre a solicitação inicial do cliente e o backlog de desenvolvimento, sem nenhuma etapa de validação de requisitos ou filtro de entrada (Definition of Ready - DoR).</p>
+
+        <div class="image-container">
+            <img src="as-is.png" alt="Mapeamento do processo AS-IS no Bizagi">
+            <div class="image-caption">Figura 1: Fluxo de trabalho AS-IS apresentando gargalos de entrada e falta de refinamento prévio.</div>
+        </div>
+
+        <h3>Cenário TO-BE (Futuro Implementado)</h3>
+        <p>Implementei Gateways de Validação e um filtro de refinamento preliminar conduzido pelo PO antes da liberação de qualquer demanda para a squad técnica.</p>
+
+        <div class="image-container">
+            <img src="to-be.png" alt="Mapeamento do processo TO-BE no Bizagi">
+            <div class="image-caption">Figura 2: Fluxo TO-BE reorganizado com raias de responsabilidade, travas de validação e DoR.</div>
+        </div>
+
+        <h2>3. A Solução de Discovery: Briefing Orientado à Pergunta de Negócio</h2>
+        <p>Para operacionalizar o cenário TO-BE, estruturei um checklist obrigatório de Discovery & DoR com 4 perguntas essenciais antes da criação de qualquer User Story no Jira:</p>
+        
+        <div class="checklist-box">
+            <strong>Checklist de Entrada (DoR):</strong>
+            <ol>
+                <li><strong>A Pergunta de Negócio:</strong> Qual hipótese ou dúvida exata este estudo precisa responder?</li>
+                <li><strong>Impacto na Tomada de Decisão:</strong> Qual ação comercial ou operacional será tomada a partir desse resultado?</li>
+                <li><strong>Métricas Primárias:</strong> Quais KPIs e dimensões são indispensáveis para essa análise?</li>
+                <li><strong>Critérios de Aceite:</strong> Qual o formato de saída esperado (dashboard, tabela analítica ou relatório sintético)?</li>
+            </ol>
+        </div>
+
+        <h2>4. Estruturação no Jira & Governança Técnica</h2>
+        <ul>
+            <li><strong>Guia de Ancoragem:</strong> O briefing aprovado passou a ser acoplado diretamente ao Epic/User Story no Jira.</li>
+            <li><strong>Controle de Mudanças:</strong> Alterações solicitadas fora da pergunta de negócio original passaram a ser renegociadas com base na matriz inicial de entrada.</li>
+            <li><strong>Autonomia da Squad:</strong> A equipe técnica passou a ter clareza total das regras de negócio e relacionamentos de tabelas (SQL) antes de iniciar qualquer código.</li>
+        </ul>
+
+        <h2>5. Resultados & Impacto Alcançado</h2>
+        <ul>
+            <li><strong>Redução de Lead Time:</strong> Redução do tempo de ciclo total de entrega em 64% (de 14 para 5 dias).</li>
+            <li><strong>Zero Retrabalho:</strong> Zeradas as solicitações de refação por falta de alinhamento prévio ou ambiguidade nos requisitos.</li>
+            <li><strong>Foco & Eficiência:</strong> Manutenção da equipe técnica focada 100% em entregas de alto valor agregado.</li>
+            <li><strong>Governança Consolidada:</strong> Padronização completa da documentação e histórico rastreável de requisitos.</li>
+        </ul>
+
+        <div style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <a href="./" class="back-link">← Voltar para o Portfólio</a>
+        </div>
+    </div>
+</body>
+</html>

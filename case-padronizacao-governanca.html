@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padronização & Governança | Silvia Walz</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fcfcfc;
+            --surface: #ffffff;
+            --text-primary: #0f0f11;
+            --text-secondary: #52525b;
+            --text-muted: #80808a;
+            --border: #e4e4e7;
+            --border-dark: #0f0f11;
+            --pill-bg: #f4f4f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.75; padding: 3rem 1.5rem; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 820px; margin: 0 auto; }
+        
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 2.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); transition: all 0.2s ease; }
+        .back-link:hover { border-color: var(--border-dark); }
+        
+        .case-category { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 3rem; font-size: 0.85rem; }
+        .meta-item strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.2rem; }
+        .meta-item span { color: var(--text-primary); font-weight: 500; }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; margin: 2.75rem 0 1rem 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-dark); }
+        p, li { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.1rem; }
+        ul, ol { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+
+        .highlight-box { background: var(--surface); border-left: 3px solid var(--border-dark); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.35rem; border-radius: 4px; margin: 1.75rem 0; }
+        .checklist-box { background: var(--pill-bg); padding: 1.25rem; border-radius: 6px; margin: 1.5rem 0; border: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="./" class="back-link">← Voltar para o Portfólio</a>
+        
+        <div class="case-category">04 / Governança & Qualidade</div>
+        <h1>Padronização de entregas e gestão do conhecimento para compliance do time</h1>
+        
+        <div class="meta-grid">
+            <div class="meta-item"><strong>Papel</strong><span>Product Owner</span></div>
+            <div class="meta-item"><strong>Foco</strong><span>Governança Operacional & Quality Gate</span></div>
+            <div class="meta-item"><strong>Ferramentas</strong><span>ClickUp, Wiki/Confluence, Drive</span></div>
+        </div>
+
+        <h2>1. Contexto & Desafio</h2>
+        <p>Demandas de dados e estudos chegavam com escopos pouco claros, gerando retrabalho na produção, desalinhamentos no momento da revisão pela coordenação e perda de histórico no pós-entrega.</p>
+
+        <h2>2. Estrutura da Governança Operacional (3 Etapas)</h2>
+        <div class="highlight-box">
+            <strong>Modelo Implementado:</strong>
+            <ol>
+                <li><strong>Entrada (Briefing Inicial & DoR):</strong> Nenhuma demanda entra em pauta sem o preenchimento obrigatório do briefing contendo contexto, pergunta de negócio e método.</li>
+                <li><strong>Trava de Qualidade (DoD - Definition of Done):</strong> Checklist obrigatório de auditoria pré-entrega realizado pelo analista antes de submeter o material para a revisão final.</li>
+                <li><strong>Encerramento & Rastreabilidade:</strong> Protocolo de salvamento em repositório centralizado, vinculação de links no ClickUp e registro de Lições Aprendidas (Post-Mortem).</li>
+            </ol>
+        </div>
+
+        <h2>3. Checklist de Qualidade Pré-Entrega (DoD)</h2>
+        <div class="checklist-box">
+            <ul>
+                <li>✓ <strong>Validação Analítica:</strong> Dados e cálculos auditados.</li>
+                <li>✓ <strong>Integridade de Links:</strong> Todos os relatórios e dashboards testados e ativos.</li>
+                <li>✓ <strong>Padronização Visual & Nomenclatura:</strong> Arquivos formatados no template oficial da empresa.</li>
+                <li>✓ <strong>Gatekeeper Approval:</strong> Submissão final para aprovação do PO/Coordenação.</li>
+            </ul>
+        </div>
+
+        <h2>4. Impacto & Resultados</h2>
+        <ul>
+            <li><strong>Zero Retrabalho por Formatação:</strong> Eliminação de refações por links quebrados, erros de layout ou padrão.</li>
+            <li><strong>Fluidez nas Revisões:</strong> Agilidade nas aprovações da coordenação, direcionando o foco para a estratégia do estudo.</li>
+            <li><strong>Acervo Reutilizável:</strong> Onboarding acelerado para novos membros do time através da documentação de Lições Aprendidas.</li>
+        </ul>
+
+        <div style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <a href="./" class="back-link">← Voltar para o Portfólio</a>
+        </div>
+    </div>
+</body>
+</html>
