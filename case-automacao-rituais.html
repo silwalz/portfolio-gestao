@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Automação de Rituais com IA | Silvia Walz</title>
+    <title>Automação de Rituais de Acompanhamento | Silvia Walz</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,56 +51,56 @@
     <div class="container">
         <a href="./" class="back-link">← Voltar para o Portfólio</a>
         
-        <div class="case-category">03 / Automação & IA Generativa</div>
-        <h1>Economizando 100+ horas por ano: automação de rituais diários com IA e n8n</h1>
+        <div class="case-category">03 / Operações, Product Ops & Automação</div>
+        <h1>Automação de rituais de acompanhamento economizando +100 horas/ano com n8n e IA</h1>
         
         <div class="meta-grid">
-            <div class="meta-item"><strong>Papel</strong><span>Product Owner</span></div>
-            <div class="meta-item"><strong>Foco</strong><span>Automação de Ritos & IA Generativa</span></div>
-            <div class="meta-item"><strong>Ferramentas</strong><span>n8n, Fireflies.ai, ClickUp, APIs</span></div>
+            <div class="meta-item"><strong>Atuação</strong><span>Operações & Product Ops</span></div>
+            <div class="meta-item"><strong>Foco</strong><span>Eficiência Operacional, Rituais & Relacionamento</span></div>
+            <div class="meta-item"><strong>Ferramentas</strong><span>n8n, Fireflies.ai, ClickUp, Webhooks / APIs</span></div>
         </div>
 
-        <h2>1. Situação & O Desafio</h2>
-        <p>A operação de performance e canais digitais girava em torno de reuniões diárias com clientes. Cada analista gastava cerca de 30 minutos por dia transcrevendo notas, registrando action items e apontando horas manualmente no ClickUp. Esse processo descentralizado gerava perda de histórico e gastava ~2,5 horas semanais por pessoa.</p>
+        <h2>1. Contexto & Gargalo Operacional</h2>
+        <p>A rotina de atendimento e acompanhamento de contas dependia de reuniões frequentes com clientes. Após cada encontro, cada analista gastava cerca de 30 minutos por dia organizando anotações, registrando encaminhamentos (action items) e lançando horas manualmente no ClickUp. Esse processo descentralizado consumia cerca de 2,5 horas semanais por pessoa e gerava perda de histórico entre áreas.</p>
 
-        <h2>2. Discovery do Processo (AS-IS)</h2>
-        <p>Mapeei o fluxo real pós-reunião observando o trabalho dos analistas. Em vez de automatizar tudo sem critério, separei as etapas repetitivas e baseadas em regras (extrair, formatar e registrar) das etapas que exigiam julgamento humano (decisões estratégicas com o cliente).</p>
+        <h2>2. Mapeamento da Rotina (AS-IS)</h2>
+        <p>Mapeei o fluxo pós-reunião acompanhando a rotina operacional da equipe. Em vez de automatizar sem critério, separei as tarefas repetitivas e padronizáveis (capturar, estruturar e registrar informações) das frentes que exigiam julgamento humano (alinhamento de expectativas, priorização e condução estratégica com o cliente).</p>
 
-        <h2>3. Arquitetura da Solução & Regras de Negócio</h2>
+        <h2>3. Arquitetura do Fluxo & Regras Operacionais</h2>
         <ul>
-            <li><strong>Camada de IA (Fireflies.ai):</strong> Gravador automático, transcrição e sumarização inteligente com extração de tópicos e action items.</li>
-            <li><strong>Orquestração (n8n):</strong> Recebe webhooks do Fireflies, aplica regras de validação, formata a estrutura do comentário em JSON e faz chamadas de API para a tarefa correspondente.</li>
-            <li><strong>Gestão (ClickUp):</strong> Recebe o resumo padronizado no card do cliente e faz o lançamento automático do tempo gasto no ritual (time tracking).</li>
+            <li><strong>Registro & Síntese (Fireflies.ai):</strong> Gravação, transcrição automática e estruturação inteligente dos tópicos discutidos, decisões e próximos passos.</li>
+            <li><strong>Orquestração & Roteamento (n8n):</strong> Recebe webhooks do Fireflies, aplica regras de validação por cliente/projeto, formata o resumo em JSON e dispara chamadas de API para a tarefa correspondente.</li>
+            <li><strong>Gestão & Rastreabilidade (ClickUp):</strong> Publica a ata padronizada diretamente no card da conta e executa o apontamento automático do tempo do ritual (time tracking), garantindo histórico acessível para atendimento e operação.</li>
         </ul>
 
         <!-- Imagem do Fluxo n8n -->
         <div class="image-container">
             <img src="fluxo-n8n.png" alt="Fluxo de automação construído no n8n">
-            <div class="image-caption">Figura 1: Orquestração do fluxo de automação no n8n integrando Fireflies.ai e ClickUp via Webhooks e APIs.</div>
+            <div class="image-caption">Figura 1: Orquestração do fluxo operacional no n8n integrando Fireflies.ai e ClickUp via Webhooks e APIs.</div>
         </div>
 
-        <h2>4. Resultados & Impacto Operacional</h2>
+        <h2>4. Resultados & Impacto na Operação</h2>
         <table>
             <thead>
                 <tr>
-                    <th>Métrica</th>
+                    <th>Indicador</th>
                     <th>Antes</th>
                     <th>Depois</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Tempo Manual pós-reunião</strong></td>
+                    <td><strong>Trabalho manual pós-reunião</strong></td>
                     <td>~30 min/dia por analista</td>
                     <td><strong>0 min</strong></td>
                 </tr>
                 <tr>
-                    <td><strong>Horas Devolvidas</strong></td>
+                    <td><strong>Capacidade recuperada</strong></td>
                     <td>0h</td>
                     <td><strong>~10h/mês por analista (+100h/ano no time)</strong></td>
                 </tr>
                 <tr>
-                    <td><strong>Action Items Esquecidos</strong></td>
+                    <td><strong>Encaminhamentos sem registro</strong></td>
                     <td>Frequentes</td>
                     <td><strong>Zero</strong></td>
                 </tr>
