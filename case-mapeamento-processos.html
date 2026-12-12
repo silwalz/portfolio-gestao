@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acelerando Entrega de Dados em 64% | Silvia Walz</title>
+    <title>Reduzindo o Churn em 56% | Silvia Walz</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,84 +40,108 @@
         ul, ol { padding-left: 1.25rem; margin-bottom: 1.25rem; }
 
         .highlight-box { background: var(--surface); border-left: 3px solid var(--border-dark); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.35rem; border-radius: 4px; margin: 1.75rem 0; }
-        .checklist-box { background: var(--pill-bg); padding: 1.25rem; border-radius: 6px; margin: 1.5rem 0; border: 1px solid var(--border); }
+        .highlight-box strong { color: var(--text-primary); }
+        pre { background: #0f0f11; color: #f4f4f5; padding: 1.25rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; margin: 1rem 0 1.5rem 0; font-family: monospace; }
         
-        .image-container { margin: 2rem 0; text-align: center; }
-        .image-container img { width: 100%; max-width: 800px; border-radius: 6px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-        .image-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.875rem; }
+        th, td { border: 1px solid var(--border); padding: 0.75rem 1rem; text-align: left; }
+        th { background: var(--pill-bg); font-weight: 600; color: var(--text-primary); }
+
+        footer-nav { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
     </style>
 </head>
 <body>
     <div class="container">
         <a href="./" class="back-link">← Voltar para o Portfólio</a>
         
-        <div class="case-category">02 / Product Ownership & Processos</div>
-        <h1>Acelerando a entrega de dados em 64% através do mapeamento de processos AS-IS e TO-BE</h1>
+        <div class="case-category">01 / Pesquisa & Experiência do Cliente</div>
+        <h1>Reduzindo o churn em 56% com diagnóstico quali-quali, análise de dados e melhorias de jornada</h1>
         
         <div class="meta-grid">
-            <div class="meta-item"><strong>Papel</strong><span>Product Owner</span></div>
-            <div class="meta-item"><strong>Foco</strong><span>Process Discovery & Engenharia de Requisitos</span></div>
-            <div class="meta-item"><strong>Ferramentas</strong><span>Bizagi (BPMN 2.0), Jira, DoR & DoD</span></div>
+            <div class="meta-item"><strong>Atuação</strong><span>Projetos, Pesquisa & Jornada</span></div>
+            <div class="meta-item"><strong>Foco</strong><span>Retenção, Onboarding & Relacionamento</span></div>
+            <div class="meta-item"><strong>Métodos & Ferramentas</strong><span>Pesquisa Quanti-Quali, SQL, RICE, BDD</span></div>
         </div>
 
-        <h2>1. Contexto & O Problema de Negócio</h2>
-        <p>Demandas de análises e estudos de dados chegavam com requisitos vagos e sem direcionamento claro de negócio. Isso gerava um ciclo recorrente de retrabalho, alto lead time e desalinhamento entre as expectativas dos clientes/stakeholders e as entregas da equipe técnica.</p>
+        <h2>1. Contexto & Diagnóstico do Problema</h2>
+        <p>O <strong>FlowLog B2B</strong> é uma plataforma SaaS de gestão de pedidos e acompanhamento de entregas voltada para indústrias e distribuidoras. Com cerca de 45 clientes ativos e ARR de $180K, a operação enfrentava uma taxa de <strong>MRR Churn de 8,3%</strong> (com 20% dos cancelamentos concentrados no 3.º mês).</p>
         
         <div class="highlight-box">
-            <strong>Gargalos Identificados:</strong>
-            <ul>
-                <li><strong>Falta de Alinhamento Inicial:</strong> Solicitações abertas sem definição clara de qual decisão o estudo guiaria.</li>
-                <li><strong>Escopo Volátil (Scope Creep):</strong> Mudanças constantes de escopo durante a fase de desenvolvimento.</li>
-                <li><strong>Desperdício de Capacidade:</strong> Consultas SQL complexas executadas para responder a perguntas não priorizadas.</li>
-                <li><strong>Refação Elevada:</strong> Constante necessidade de ajustes pós-entrega por falta de critérios de aceite claros.</li>
-            </ul>
+            <strong>Reenquadramento do problema:</strong> A liderança presumia que o churn decorria da "falta de funcionalidades". Ao cruzar dados de uso e escuta com clientes, redefinimos o diagnóstico: o problema central não era ausência de recursos, mas a dificuldade do cliente em atingir valor inicial nos primeiros 30 dias devido a um onboarding fragmentado.
         </div>
 
-        <h2>2. Mapeamento de Processos: AS-IS vs. TO-BE</h2>
-        <p>Desenhei o fluxo de trabalho em notação BPMN 2.0 no Bizagi para mapear o processo e reorganizar as responsabilidades em raias (Stakeholders/Clientes, PO e Squad de Dados):</p>
+        <h2>2. Pesquisa & Diagnóstico Quanti-Quali</h2>
+        <h3>Leitura quantitativa (Análise via SQL)</h3>
+        <p>Consultei a base de eventos operacionais para mapear onde a jornada do cliente perdia tração no início do ciclo:</p>
+        <pre><code>-- Análise do Funil de Onboarding (PostgreSQL)
+SELECT 
+    user_id, event_name, COUNT(*) as occurrences 
+FROM product_events 
+WHERE event_name IN ('first_login', 'profile_setup_complete', 'first_order_created', 'automation_rule_created') 
+GROUP BY user_id, event_name;</code></pre>
+        <p><strong>Achado:</strong> 100% dos utilizadores faziam login, 78% concluíam o perfil, mas apenas 3% chegavam à criação de regras automatizadas — evidenciando uma quebra entre o arranque básico e a rotina operacional completa.</p>
+
+        <h3>Pesquisa qualitativa & Síntese com IA</h3>
+        <p>Conduzi 11 entrevistas em profundidade com clientes ativos, em risco e que cancelaram. A transcrição automatizada e o apoio de LLM para agrupamento temático aceleraram a síntese dos relatos em cerca de 80%, permitindo alinhar plano de ação com as equipas de atendimento e engenharia.</p>
+
+        <h2>3. Priorização (RICE) & Planeamento de Entregas</h2>
+        <p>Reorientámos o plano de entregas de pedidos isolados para resultados mensuráveis na jornada e retenção do cliente, utilizando a matriz RICE para estruturar o <strong>Onboarding Guiado</strong> como prioridade principal:</p>
         
-        <h3>Cenário AS-IS (Atual)</h3>
-        <p>Identifiquei um hand-off direto entre a solicitação inicial do cliente e o backlog de desenvolvimento, sem nenhuma etapa de validação de requisitos ou filtro de entrada (Definition of Ready - DoR).</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Iniciativa</th>
+                    <th>Alcance</th>
+                    <th>Impacto</th>
+                    <th>Confiança</th>
+                    <th>Esforço</th>
+                    <th>Pontuação RICE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Onboarding Guiado</strong></td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>90%</td>
+                    <td>2</td>
+                    <td><strong>4.05 (P1)</strong></td>
+                </tr>
+                <tr>
+                    <td>Simplificação do Fluxo de Regras</td>
+                    <td>2</td>
+                    <td>2.5</td>
+                    <td>85%</td>
+                    <td>1.5</td>
+                    <td>2.83 (P2)</td>
+                </tr>
+                <tr>
+                    <td>API Pública (Pedido da Liderança)</td>
+                    <td>1</td>
+                    <td>2.5</td>
+                    <td>70%</td>
+                    <td>0.5</td>
+                    <td>3.50 (Adiado)</td>
+                </tr>
+            </tbody>
+        </table>
 
-        <div class="image-container">
-            <img src="as-is.png" alt="Mapeamento do processo AS-IS no Bizagi">
-            <div class="image-caption">Figura 1: Fluxo de trabalho AS-IS apresentando gargalos de entrada e falta de refinamento prévio.</div>
-        </div>
+        <h2>4. Alinhamento de Execução & Critérios de Aceite (BDD)</h2>
+        <p>Para garantir clareza de escopo e alinhamento entre atendimento, produto e engenharia na entrega do onboarding, formalizámos os critérios de aceite em formato BDD:</p>
+        <pre><code>Funcionalidade: Onboarding Guiado para Novos Utilizadores
+Cenário: Utilizador cria o primeiro pedido no Passo 3
+  Dado que estou no Passo 3 (Criar Primeiro Pedido)
+  E vejo o formulário com campos pré-preenchidos
+  Quando preencho "Cliente", "Produto", "Quantidade" e clico em "Criar Pedido"
+  Então o pedido deve ser criado com sucesso
+  E o sistema deve mostrar "Sucesso! O seu primeiro pedido está pronto"</code></pre>
 
-        <h3>Cenário TO-BE (Futuro Implementado)</h3>
-        <p>Implementei Gateways de Validação e um filtro de refinamento preliminar conduzido pelo PO antes da liberação de qualquer demanda para a squad técnica.</p>
-
-        <div class="image-container">
-            <img src="to-be.png" alt="Mapeamento do processo TO-BE no Bizagi">
-            <div class="image-caption">Figura 2: Fluxo TO-BE reorganizado com raias de responsabilidade, travas de validação e DoR.</div>
-        </div>
-
-        <h2>3. A Solução de Discovery: Briefing Orientado à Pergunta de Negócio</h2>
-        <p>Para operacionalizar o cenário TO-BE, estruturei um checklist obrigatório de Discovery & DoR com 4 perguntas essenciais antes da criação de qualquer User Story no Jira:</p>
-        
-        <div class="checklist-box">
-            <strong>Checklist de Entrada (DoR):</strong>
-            <ol>
-                <li><strong>A Pergunta de Negócio:</strong> Qual hipótese ou dúvida exata este estudo precisa responder?</li>
-                <li><strong>Impacto na Tomada de Decisão:</strong> Qual ação comercial ou operacional será tomada a partir desse resultado?</li>
-                <li><strong>Métricas Primárias:</strong> Quais KPIs e dimensões são indispensáveis para essa análise?</li>
-                <li><strong>Critérios de Aceite:</strong> Qual o formato de saída esperado (dashboard, tabela analítica ou relatório sintético)?</li>
-            </ol>
-        </div>
-
-        <h2>4. Estruturação no Jira & Governança Técnica</h2>
+        <h2>5. Resultados & Impacto na Operação</h2>
         <ul>
-            <li><strong>Guia de Ancoragem:</strong> O briefing aprovado passou a ser acoplado diretamente ao Epic/User Story no Jira.</li>
-            <li><strong>Controle de Mudanças:</strong> Alterações solicitadas fora da pergunta de negócio original passaram a ser renegociadas com base na matriz inicial de entrada.</li>
-            <li><strong>Autonomia da Squad:</strong> A equipe técnica passou a ter clareza total das regras de negócio e relacionamentos de tabelas (SQL) antes de iniciar qualquer código.</li>
-        </ul>
-
-        <h2>5. Resultados & Impacto Alcançado</h2>
-        <ul>
-            <li><strong>Redução de Lead Time:</strong> Redução do tempo de ciclo total de entrega em 64% (de 14 para 5 dias).</li>
-            <li><strong>Zero Retrabalho:</strong> Zeradas as solicitações de refação por falta de alinhamento prévio ou ambiguidade nos requisitos.</li>
-            <li><strong>Foco & Eficiência:</strong> Manutenção da equipe técnica focada 100% em entregas de alto valor agregado.</li>
-            <li><strong>Governança Consolidada:</strong> Padronização completa da documentação e histórico rastreável de requisitos.</li>
+            <li><strong>Redução do Churn:</strong> O MRR Churn recuou de 8,3% para menos de 4% (queda de 56%).</li>
+            <li><strong>Adoção na jornada:</strong> A utilização das principais funcionalidades subiu de 15% para mais de 50%.</li>
+            <li><strong>Satisfação dos clientes (NPS):</strong> Evolução de 22 para mais de 45 pontos.</li>
+            <li><strong>Rapidez no primeiro valor:</strong> O tempo até à primeira ação de valor caiu de cerca de 2 minutos de hesitação para menos de 30 segundos.</li>
         </ul>
 
         <div style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
