@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reduzindo o Churn em 56% | Silvia Walz</title>
+    <title>Acelerando Entregas em 64% | Silvia Walz</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,108 +40,84 @@
         ul, ol { padding-left: 1.25rem; margin-bottom: 1.25rem; }
 
         .highlight-box { background: var(--surface); border-left: 3px solid var(--border-dark); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.35rem; border-radius: 4px; margin: 1.75rem 0; }
-        .highlight-box strong { color: var(--text-primary); }
-        pre { background: #0f0f11; color: #f4f4f5; padding: 1.25rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; margin: 1rem 0 1.5rem 0; font-family: monospace; }
+        .checklist-box { background: var(--pill-bg); padding: 1.25rem; border-radius: 6px; margin: 1.5rem 0; border: 1px solid var(--border); }
         
-        table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.875rem; }
-        th, td { border: 1px solid var(--border); padding: 0.75rem 1rem; text-align: left; }
-        th { background: var(--pill-bg); font-weight: 600; color: var(--text-primary); }
-
-        footer-nav { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
+        .image-container { margin: 2rem 0; text-align: center; }
+        .image-container img { width: 100%; max-width: 800px; border-radius: 6px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .image-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; font-style: italic; }
     </style>
 </head>
 <body>
     <div class="container">
         <a href="./" class="back-link">← Voltar para o Portfólio</a>
         
-        <div class="case-category">01 / Pesquisa & Experiência do Cliente</div>
-        <h1>Reduzindo o churn em 56% com diagnóstico quali-quali, análise de dados e melhorias de jornada</h1>
+        <div class="case-category">02 / Gestão de Projetos & Processos</div>
+        <h1>Acelerando entregas em 64% com mapeamento AS-IS / TO-BE e regras de fluxo no Bizagi</h1>
         
         <div class="meta-grid">
-            <div class="meta-item"><strong>Atuação</strong><span>Projetos, Pesquisa & Jornada</span></div>
-            <div class="meta-item"><strong>Foco</strong><span>Retenção, Onboarding & Relacionamento</span></div>
-            <div class="meta-item"><strong>Métodos & Ferramentas</strong><span>Pesquisa Quanti-Quali, SQL, RICE, BDD</span></div>
+            <div class="meta-item"><strong>Atuação</strong><span>Gestão de Projetos & Processos</span></div>
+            <div class="meta-item"><strong>Foco</strong><span>Fluxo de Trabalho, Escopo & Prazos</span></div>
+            <div class="meta-item"><strong>Ferramentas</strong><span>Bizagi (BPMN 2.0), Jira, DoR & DoD</span></div>
         </div>
 
-        <h2>1. Contexto & Diagnóstico do Problema</h2>
-        <p>O <strong>FlowLog B2B</strong> é uma plataforma SaaS de gestão de pedidos e acompanhamento de entregas voltada para indústrias e distribuidoras. Com cerca de 45 clientes ativos e ARR de $180K, a operação enfrentava uma taxa de <strong>MRR Churn de 8,3%</strong> (com 20% dos cancelamentos concentrados no 3.º mês).</p>
+        <h2>1. Contexto & Gargalos da Operação</h2>
+        <p>As solicitações de projetos, análises e estudos de dados chegavam com requisitos abertos e sem alinhamento prévio de objetivo. Isso gerava ciclos recorrentes de retrabalho, prazos imprevisíveis e desalinhamento entre o que clientes e áreas solicitantes esperavam e o que a equipa técnica conseguia entregar.</p>
         
         <div class="highlight-box">
-            <strong>Reenquadramento do problema:</strong> A liderança presumia que o churn decorria da "falta de funcionalidades". Ao cruzar dados de uso e escuta com clientes, redefinimos o diagnóstico: o problema central não era ausência de recursos, mas a dificuldade do cliente em atingir valor inicial nos primeiros 30 dias devido a um onboarding fragmentado.
+            <strong>Principais gargalos identificados:</strong>
+            <ul>
+                <li><strong>Alinhamento inicial frágil:</strong> Demandas abertas sem clareza sobre qual decisão o estudo ou projeto iria apoiar.</li>
+                <li><strong>Escopo volátil (Scope Creep):</strong> Alterações frequentes de escopo durante a execução.</li>
+                <li><strong>Desperdício de capacidade:</strong> Esforço técnico alocado em frentes sem priorização clara ou critério de entrada.</li>
+                <li><strong>Retrabalho na entrega:</strong> Ajustes recorrentes após a conclusão por ausência de critérios de aceite objetivos.</li>
+            </ul>
         </div>
 
-        <h2>2. Pesquisa & Diagnóstico Quanti-Quali</h2>
-        <h3>Leitura quantitativa (Análise via SQL)</h3>
-        <p>Consultei a base de eventos operacionais para mapear onde a jornada do cliente perdia tração no início do ciclo:</p>
-        <pre><code>-- Análise do Funil de Onboarding (PostgreSQL)
-SELECT 
-    user_id, event_name, COUNT(*) as occurrences 
-FROM product_events 
-WHERE event_name IN ('first_login', 'profile_setup_complete', 'first_order_created', 'automation_rule_created') 
-GROUP BY user_id, event_name;</code></pre>
-        <p><strong>Achado:</strong> 100% dos utilizadores faziam login, 78% concluíam o perfil, mas apenas 3% chegavam à criação de regras automatizadas — evidenciando uma quebra entre o arranque básico e a rotina operacional completa.</p>
-
-        <h3>Pesquisa qualitativa & Síntese com IA</h3>
-        <p>Conduzi 11 entrevistas em profundidade com clientes ativos, em risco e que cancelaram. A transcrição automatizada e o apoio de LLM para agrupamento temático aceleraram a síntese dos relatos em cerca de 80%, permitindo alinhar plano de ação com as equipas de atendimento e engenharia.</p>
-
-        <h2>3. Priorização (RICE) & Planeamento de Entregas</h2>
-        <p>Reorientámos o plano de entregas de pedidos isolados para resultados mensuráveis na jornada e retenção do cliente, utilizando a matriz RICE para estruturar o <strong>Onboarding Guiado</strong> como prioridade principal:</p>
+        <h2>2. Mapeamento de Processos: AS-IS vs. TO-BE</h2>
+        <p>Estruturei o fluxo em notação BPMN 2.0 no Bizagi para dar visibilidade ao processo e organizar papéis e responsabilidades por raia (Clientes/Stakeholders, Gestão de Projetos e Equipa Técnica):</p>
         
-        <table>
-            <thead>
-                <tr>
-                    <th>Iniciativa</th>
-                    <th>Alcance</th>
-                    <th>Impacto</th>
-                    <th>Confiança</th>
-                    <th>Esforço</th>
-                    <th>Pontuação RICE</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Onboarding Guiado</strong></td>
-                    <td>3</td>
-                    <td>3</td>
-                    <td>90%</td>
-                    <td>2</td>
-                    <td><strong>4.05 (P1)</strong></td>
-                </tr>
-                <tr>
-                    <td>Simplificação do Fluxo de Regras</td>
-                    <td>2</td>
-                    <td>2.5</td>
-                    <td>85%</td>
-                    <td>1.5</td>
-                    <td>2.83 (P2)</td>
-                </tr>
-                <tr>
-                    <td>API Pública (Pedido da Liderança)</td>
-                    <td>1</td>
-                    <td>2.5</td>
-                    <td>70%</td>
-                    <td>0.5</td>
-                    <td>3.50 (Adiado)</td>
-                </tr>
-            </tbody>
-        </table>
+        <h3>Cenário AS-IS (Fluxo atual)</h3>
+        <p>Havia uma passagem direta entre o pedido inicial e a fila de execução, sem etapa de triagem, validação de escopo ou critério formal de entrada (Definition of Ready - DoR).</p>
 
-        <h2>4. Alinhamento de Execução & Critérios de Aceite (BDD)</h2>
-        <p>Para garantir clareza de escopo e alinhamento entre atendimento, produto e engenharia na entrega do onboarding, formalizámos os critérios de aceite em formato BDD:</p>
-        <pre><code>Funcionalidade: Onboarding Guiado para Novos Utilizadores
-Cenário: Utilizador cria o primeiro pedido no Passo 3
-  Dado que estou no Passo 3 (Criar Primeiro Pedido)
-  E vejo o formulário com campos pré-preenchidos
-  Quando preencho "Cliente", "Produto", "Quantidade" e clico em "Criar Pedido"
-  Então o pedido deve ser criado com sucesso
-  E o sistema deve mostrar "Sucesso! O seu primeiro pedido está pronto"</code></pre>
+        <div class="image-container">
+            <img src="as-is.png" alt="Mapeamento do processo AS-IS no Bizagi">
+            <div class="image-caption">Figura 1: Fluxo AS-IS com gargalos na entrada e ausência de refinamento prévio.</div>
+        </div>
 
-        <h2>5. Resultados & Impacto na Operação</h2>
+        <h3>Cenário TO-BE (Fluxo redesenhado)</h3>
+        <p>Introduzi pontos de validação e um filtro de alinhamento antes da entrada em execução, garantindo que cada demanda iniciasse com escopo claro, prioridades definidas e prazos realistas.</p>
+
+        <div class="image-container">
+            <img src="to-be.png" alt="Mapeamento do processo TO-BE no Bizagi">
+            <div class="image-caption">Figura 2: Fluxo TO-BE com divisão clara de responsabilidades, travas de validação e DoR.</div>
+        </div>
+
+        <h2>3. Critérios de Entrada & Alinhamento com o Solicitante</h2>
+        <p>Para tornar o novo fluxo aplicável no dia a dia e evitar idas e vindas desnecessárias com clientes e áreas, definimos um roteiro mínimo de validação (DoR) antes da abertura das tarefas no Jira:</p>
+        
+        <div class="checklist-box">
+            <strong>Roteiro de validação de entrada (DoR):</strong>
+            <ol>
+                <li><strong>Objetivo e pergunta central:</strong> Qual questão específica este projeto ou análise precisa responder?</li>
+                <li><strong>Decisão e impacto:</strong> Qual ação ou decisão do cliente/negócio será orientada por esta entrega?</li>
+                <li><strong>Indicadores e escopo:</strong> Quais métricas, recortes ou entregáveis são indispensáveis?</li>
+                <li><strong>Critérios de aceite:</strong> Qual o formato esperado e o que caracteriza a entrega concluída (dashboard, tabela, relatório)?</li>
+            </ol>
+        </div>
+
+        <h2>4. Acompanhamento no Jira & Governança de Escopo</h2>
         <ul>
-            <li><strong>Redução do Churn:</strong> O MRR Churn recuou de 8,3% para menos de 4% (queda de 56%).</li>
-            <li><strong>Adoção na jornada:</strong> A utilização das principais funcionalidades subiu de 15% para mais de 50%.</li>
-            <li><strong>Satisfação dos clientes (NPS):</strong> Evolução de 22 para mais de 45 pontos.</li>
-            <li><strong>Rapidez no primeiro valor:</strong> O tempo até à primeira ação de valor caiu de cerca de 2 minutos de hesitação para menos de 30 segundos.</li>
+            <li><strong>Rastreabilidade do escopo:</strong> O alinhamento validado passou a acompanhar a tarefa/épico no Jira como referência do combinados.</li>
+            <li><strong>Negociação de mudanças:</strong> Pedidos fora do escopo inicial passaram a ser avaliados quanto a impacto de prazo e prioridade antes de entrarem na execução.</li>
+            <li><strong>Previsibilidade para a equipa:</strong> A equipa técnica ganhou contexto e clareza de requisitos antes de iniciar o trabalho.</li>
+        </ul>
+
+        <h2>5. Resultados & Impacto Alcançado</h2>
+        <ul>
+            <li><strong>Redução do tempo de ciclo (Lead Time):</strong> Queda de 64% no tempo total entre pedido e entrega (de 14 para 5 dias).</li>
+            <li><strong>Eliminação de retrabalho:</strong> Redução drástica de refações causadas por ambiguidade de requisitos ou falta de alinhamento prévio.</li>
+            <li><strong>Maior previsibilidade e foco:</strong> Melhor aproveitamento da capacidade da equipa e comunicação mais objetiva com quem solicita.</li>
+            <li><strong>Padrão documentado:</strong> Histórico organizado e regras de fluxo replicáveis nas entregas seguintes.</li>
         </ul>
 
         <div style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
